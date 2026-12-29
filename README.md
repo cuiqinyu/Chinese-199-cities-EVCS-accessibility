@@ -11,8 +11,7 @@ The `outputs/` folder contains the already computed demo results. Running the sc
 
 In the 199-city summary table, `population_2022` is the summed population of the city-level 100 m demand units, `ev_stock_2022` is the 2022 city EV stock, and `ev_stock_per_100_people` is calculated as `ev_stock_2022 / population_2022 * 100`.
 
-ps：For peer review, the dataset is available through the following private Zenodo preview link:
-[https://zenodo.org/records/20430212?preview=1&token=eyJhbGciOiJIUzUxMiIsImlhdCI6MTc3OTk4NTI3MSwiZXhwIjoxNzk4NTg4Nzk5fQ.eyJpZCI6Ijk0Yzg0Yjc2LWQ4OTMtNGMxMC05ZjU0LTJhMjBkMTMwYTBkMCIsImRhdGEiOnt9LCJyYW5kb20iOiJjMDJiOTJiMTU3MzA5MTgyOTQ0NWM5YmUzYTZjZTJjZiJ9.rPgbfyKvpSZ0r_kZk9fwY746TuXGwVqCysXTb6h0Ykc9kI_kQU3tnM1W3qgQUHFece-9srun35b48OENaNfk_A]
+The full dataset for the 199 cities is openly available on Zenodo: [https://doi.org/10.5281/zenodo.20430212](https://doi.org/10.5281/zenodo.20430212)
 
 ## Folder Structure
 
@@ -65,7 +64,7 @@ The output tables keep the city fields (`city`, `city_name`, and `city_en`) so u
 
 ## Method In Short
 
-Travel-distance accessibility snaps each 100 m research unit and each EVCS point to the projected OSM drive network. For each research unit, the script searches shortest road paths and records the road-network distance to the nearest 1st to 8th EVCS. If fewer than eight EVCS can be reached through the directed graph, the missing ranks are left blank.
+Travel-distance accessibility snaps each 100 m research unit and each EVCS point to the projected OSM drive network. The travel distance is the straight-line distance from the research unit to its nearest road node, plus the shortest directed road-network distance to the node nearest to the station, plus the straight-line distance from that node to the station. For each research unit, the eight stations nearest along the road network are identified, and their travel distances, including the access segments, are listed in ascending order. If fewer than eight EVCS can be reached through the directed graph, the missing ranks are left blank.
 
 The 2SFCA product uses the same snapped road network. For each threshold `r` in 1, 1.5, and 2-8 km, the Gaussian distance-decay weight is:
 

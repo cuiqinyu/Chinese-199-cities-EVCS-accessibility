@@ -19,10 +19,10 @@
   "outputs": {
     "travel_distance": {
       "path": "outputs/single_city_travel_distance_nearest_1to8_evcs.csv",
-      "sha256": "3d9817efd4a45a8bceb8a5a6d6a82708bbc259544a0eed14c20aa355010c9330",
+      "sha256": "e74900d62e896a8ded23dce54d8337a75126d42c73285eecf888187639378eae",
       "rows": 165581
     }
   },
   "task": "travel-distance accessibility",
-  "runtime_seconds": 85.899
+  "runtime_seconds": 83.385
 }

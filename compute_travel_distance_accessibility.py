@@ -312,6 +312,11 @@ def k_nearest_evcs_by_shortest_distance(
                 best[v] = (new_dist, new_time)
                 heapq.heappush(heap, (new_dist, new_time, v))
 
+    # The k stations are found in order of node-to-node network distance. They are
+    # returned in ascending order of travel distance including the station access
+    # segment (the research unit's own access segment is the same for all of them),
+    # so that nearest_1 ... nearest_8 increase with k.
+    results.sort(key=lambda r: r["net_dist_m"] + r["d_access_dist_m"])
     return results
 
 
